@@ -1,0 +1,52 @@
+.waiver__text {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-md);
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: var(--space-lg);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.waiver__text h3 {
+  font-size: var(--font-size-base);
+  margin-top: var(--space-md);
+}
+
+.waiver__text h3:first-child {
+  margin-top: 0;
+}
+
+.waiver__text p {
+  margin-bottom: var(--space-sm);
+}
+
+.waiver__text ul {
+  margin-left: var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+
+.waiver__checkbox {
+  margin-bottom: var(--space-lg);
+}
+
+.waiver__signature-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  margin-bottom: var(--space-sm);
+}
+
+.waiver__signature-match {
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-xs);
+}
+
+.waiver__signature-match--ok {
+  color: var(--color-success);
+}
+
+.waiver__signature-match--no {
+  color: var(--color-danger);
+}

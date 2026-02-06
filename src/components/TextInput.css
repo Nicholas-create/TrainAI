@@ -1,0 +1,36 @@
+.text-input label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+  font-size: var(--font-size-base);
+}
+
+.text-input input,
+.text-input textarea {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius);
+  transition: border-color 0.2s;
+}
+
+.text-input textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.text-input input:focus,
+.text-input textarea:focus {
+  border-color: var(--color-primary);
+}
+
+.text-input__hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  margin-top: var(--space-xs);
+}

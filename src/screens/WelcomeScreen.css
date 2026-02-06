@@ -1,0 +1,39 @@
+.welcome {
+  justify-content: center;
+  text-align: center;
+}
+
+.welcome__icon {
+  width: 64px;
+  height: 64px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-lg);
+}
+
+.welcome__title {
+  color: var(--color-primary);
+}
+
+.welcome__text {
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  margin-bottom: var(--space-lg);
+  text-align: left;
+}
+
+.welcome__disclaimer {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  background: var(--color-bg-alt);
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--space-xl);
+  text-align: left;
+}

@@ -1,0 +1,81 @@
+.goals__injuries-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.goals__injuries-title {
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  margin-bottom: 0;
+}
+
+.goals__injury-list {
+  list-style: none;
+  margin-bottom: var(--space-md);
+}
+
+.goals__injury-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  background: var(--color-bg-alt);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--space-sm);
+}
+
+.goals__injury-info {
+  flex: 1;
+}
+
+.goals__injury-name {
+  font-weight: 600;
+}
+
+.goals__injury-details {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  margin-top: var(--space-xs);
+}
+
+.goals__injury-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.goals__injury-btn {
+  background: none;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius);
+  color: var(--color-primary);
+}
+
+.goals__injury-btn:hover {
+  background: var(--color-primary-light);
+}
+
+.goals__injury-btn--delete {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.goals__injury-btn--delete:hover {
+  background: var(--color-danger-light);
+}
+
+.goals__no-injuries {
+  color: var(--color-text-light);
+  font-style: italic;
+  margin-bottom: var(--space-md);
+}

@@ -1,0 +1,32 @@
+.profile__units {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.profile__unit-btn {
+  flex: 1;
+  min-height: var(--touch-min);
+  padding: var(--space-sm);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.profile__unit-btn--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.profile__section-label {
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-sm);
+}

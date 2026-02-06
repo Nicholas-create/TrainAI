@@ -1,0 +1,21 @@
+.parq__intro {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-light);
+}
+
+.parq__question {
+  background: var(--color-bg-alt);
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--space-md);
+}
+
+.parq__question-text {
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-base);
+}
+
+.parq__question-number {
+  color: var(--color-primary);
+}

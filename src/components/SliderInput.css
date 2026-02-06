@@ -1,0 +1,57 @@
+.slider-input label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+  font-size: var(--font-size-base);
+}
+
+.slider-input__track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.slider-input input[type="range"] {
+  flex: 1;
+  height: 8px;
+  appearance: none;
+  background: var(--color-bg-alt);
+  border-radius: 4px;
+  outline: none;
+}
+
+.slider-input input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.slider-input input[type="range"]::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.slider-input__value {
+  min-width: 36px;
+  text-align: center;
+  font-weight: 700;
+  font-size: var(--font-size-lg);
+}
+
+.slider-input__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  margin-top: var(--space-xs);
+}
