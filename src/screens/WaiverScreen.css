@@ -1,35 +1,46 @@
-.waiver__text {
+.waiver__jurisdiction-badge {
+  margin-bottom: var(--space-md);
+}
+
+.waiver__intro {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-light);
+}
+
+.waiver__sections {
+  margin-bottom: var(--space-lg);
+}
+
+.waiver__section-content p {
+  margin-bottom: var(--space-xs);
+}
+
+.waiver__section-content p:empty {
+  display: none;
+}
+
+.waiver__consents {
   background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius);
   padding: var(--space-md);
-  max-height: 300px;
-  overflow-y: auto;
+  border-radius: var(--border-radius);
   margin-bottom: var(--space-lg);
+}
+
+.waiver__tos-link {
+  display: inline-block;
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: var(--font-family);
   font-size: var(--font-size-sm);
-  line-height: 1.6;
+  padding: var(--space-xs) 0;
+  margin-top: var(--space-sm);
 }
 
-.waiver__text h3 {
-  font-size: var(--font-size-base);
-  margin-top: var(--space-md);
-}
-
-.waiver__text h3:first-child {
-  margin-top: 0;
-}
-
-.waiver__text p {
-  margin-bottom: var(--space-sm);
-}
-
-.waiver__text ul {
-  margin-left: var(--space-lg);
-  margin-bottom: var(--space-sm);
-}
-
-.waiver__checkbox {
-  margin-bottom: var(--space-lg);
+.waiver__tos-link:hover {
+  color: var(--color-primary-hover);
 }
 
 .waiver__signature-hint {

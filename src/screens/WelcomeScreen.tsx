@@ -20,7 +20,7 @@ export default function WelcomeScreen() {
       <p className="welcome__text">
         Before we start, I'll ask you a few quick questions to understand your
         health background, goals, and any limitations. This helps me create a
-        plan that's safe and effective for you.
+        plan that's tailored to your needs and goals.
       </p>
 
       <div className="welcome__disclaimer">
@@ -30,8 +30,14 @@ export default function WelcomeScreen() {
         doctor before starting a new exercise program.
       </div>
 
+      <div className="welcome__fda-disclaimer" role="alert">
+        <strong>Important:</strong> TrainAI is NOT a medical device. It has not
+        been evaluated by the FDA. It is not intended to diagnose, treat, cure,
+        or prevent any disease or medical condition.
+      </div>
+
       <div className="bottom-actions">
-        <Button onClick={() => navigate('/parq')}>Get Started</Button>
+        <Button onClick={() => navigate('/privacy-notice')}>Get Started</Button>
       </div>
     </div>
   );

@@ -1,0 +1,30 @@
+.ai-transparency__intro {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-light);
+}
+
+.ai-transparency__sections {
+  margin-bottom: var(--space-lg);
+}
+
+.ai-transparency__section-content p {
+  margin-bottom: var(--space-xs);
+}
+
+.ai-transparency__section-content p:empty {
+  display: none;
+}
+
+.ai-transparency__acknowledgment {
+  background: var(--color-bg-alt);
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--space-lg);
+}
+
+.ai-transparency__required-note {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  margin-top: var(--space-sm);
+  font-style: italic;
+}

@@ -108,3 +108,21 @@ img {
   white-space: nowrap;
   border: 0;
 }
+
+/* Skip navigation link (WCAG 2.1 AA) */
+.skip-nav {
+  position: absolute;
+  top: -100%;
+  left: var(--space-md);
+  z-index: 1000;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+}
+
+.skip-nav:focus {
+  top: var(--space-md);
+}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useOnboarding } from '../context/OnboardingContext';
 import { isGoalsValid } from '../utils/validation';
+import { getStepInfo } from '../utils/flowLogic';
 import type { Injury, InjuryStatus, TrainingGoal, FitnessLevel } from '../context/onboardingTypes';
 import ProgressBar from '../components/ProgressBar';
 import SelectInput from '../components/SelectInput';
@@ -99,9 +100,11 @@ export default function GoalsScreen() {
     dispatch({ type: 'DELETE_INJURY', id });
   }
 
+  const stepInfo = getStepInfo(state, '/goals');
+
   function handleNext() {
-    dispatch({ type: 'SET_STEP', step: 3 });
-    navigate('/waiver');
+    dispatch({ type: 'SET_STEP', step: stepInfo.current });
+    navigate('/ai-transparency');
   }
 
   const valid = isGoalsValid(state);
@@ -109,7 +112,7 @@ export default function GoalsScreen() {
 
   return (
     <div className="screen">
-      <ProgressBar current={3} total={5} />
+      <ProgressBar current={stepInfo.current} total={stepInfo.total} />
       <h2>Goals & Injuries</h2>
 
       <SelectInput

@@ -23,3 +23,23 @@ export function allParqAnswered(answers: ParqAnswers): boolean {
     (answer: ParqAnswer) => answer !== ''
   );
 }
+
+const Q1_TO_Q6: (keyof ParqAnswers)[] = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+
+export function hasYesOnQ1Through6(answers: ParqAnswers): boolean {
+  return Q1_TO_Q6.some((key) => answers[key] === 'yes');
+}
+
+export function hasUnsureAnswers(answers: ParqAnswers): boolean {
+  return Object.values(answers).some(
+    (answer: ParqAnswer) => answer === 'unsure'
+  );
+}
+
+export function getTriggeredQuestions(
+  answers: ParqAnswers,
+): { key: string; text: string }[] {
+  return PARQ_QUESTIONS.filter(
+    (q) => Q1_TO_Q6.includes(q.key) && answers[q.key] === 'yes'
+  ).map((q) => ({ key: q.key, text: q.text }));
+}

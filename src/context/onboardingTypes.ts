@@ -16,6 +16,12 @@ export type TrainingGoal =
 
 export type InjuryStatus = 'active' | 'recovering' | 'chronic';
 
+export type Jurisdiction = 'UK' | 'EU' | 'US' | 'OTHER';
+
+export type LegalBasis =
+  | 'consent' // Article 9(2)(a) - explicit consent
+  | 'health-professional'; // Article 9(2)(h) - future evaluation
+
 export interface Injury {
   id: string;
   name: string;
@@ -34,9 +40,37 @@ export interface ParqAnswers {
   q7: ParqAnswer; // Any other reason
 }
 
+export interface GranularConsents {
+  privacyNotice: boolean;
+  healthDataProcessing: boolean;
+  automatedDecisionMaking: boolean;
+  anonymizedDataForAI: boolean; // optional
+  termsOfService: boolean;
+  aiTransparencyAcknowledged: boolean;
+}
+
+export interface AIMetadata {
+  modelVersion: string;
+  consentDate: string | null;
+}
+
 export interface OnboardingState {
   // PAR-Q
   parqAnswers: ParqAnswers;
+
+  // Medical Clearance
+  medicalClearanceConfirmed: boolean;
+  medicalClearanceDate: string | null;
+
+  // Consents
+  consents: GranularConsents;
+
+  // Jurisdiction
+  jurisdiction: Jurisdiction;
+  jurisdictionDetectedAt: string | null;
+
+  // AI Metadata
+  aiMetadata: AIMetadata;
 
   // Profile
   name: string;
@@ -61,10 +95,28 @@ export interface OnboardingState {
   // Tracking
   currentStep: number;
   completed: boolean;
+  completedAt: string | null;
+  onboardingVersion: string;
 }
 
 export const initialState: OnboardingState = {
   parqAnswers: { q1: '', q2: '', q3: '', q4: '', q5: '', q6: '', q7: '' },
+  medicalClearanceConfirmed: false,
+  medicalClearanceDate: null,
+  consents: {
+    privacyNotice: false,
+    healthDataProcessing: false,
+    automatedDecisionMaking: false,
+    anonymizedDataForAI: false,
+    termsOfService: false,
+    aiTransparencyAcknowledged: false,
+  },
+  jurisdiction: 'OTHER',
+  jurisdictionDetectedAt: null,
+  aiMetadata: {
+    modelVersion: '',
+    consentDate: null,
+  },
   name: '',
   age: '',
   unitSystem: 'imperial',
@@ -81,6 +133,8 @@ export const initialState: OnboardingState = {
   waiverSignature: '',
   currentStep: 0,
   completed: false,
+  completedAt: null,
+  onboardingVersion: '1.0.0',
 };
 
 // Actions
@@ -97,4 +151,10 @@ export type OnboardingAction =
   | { type: 'SET_WAIVER_SIGNATURE'; signature: string }
   | { type: 'SET_STEP'; step: number }
   | { type: 'COMPLETE_ONBOARDING' }
-  | { type: 'RESET' };
+  | { type: 'RESET' }
+  | { type: 'SET_MEDICAL_CLEARANCE'; confirmed: boolean }
+  | { type: 'SET_CONSENT'; field: keyof GranularConsents; value: boolean }
+  | { type: 'SET_JURISDICTION'; jurisdiction: Jurisdiction }
+  | { type: 'SET_AI_METADATA'; metadata: AIMetadata }
+  | { type: 'SET_ONBOARDING_VERSION'; version: string }
+  | { type: 'HYDRATE'; state: OnboardingState };
