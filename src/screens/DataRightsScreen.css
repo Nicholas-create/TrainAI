@@ -1,0 +1,25 @@
+.data-rights__intro {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-light);
+}
+
+.data-rights__section {
+  background: var(--color-bg-alt);
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--space-md);
+}
+
+.data-rights__section h3 {
+  margin-bottom: var(--space-sm);
+}
+
+.data-rights__section p {
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.data-rights__contact {
+  font-size: var(--font-size-sm);
+  line-height: 1.8;
+}

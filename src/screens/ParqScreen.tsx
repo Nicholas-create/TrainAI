@@ -1,7 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { useOnboarding } from '../context/OnboardingContext';
-import { PARQ_QUESTIONS, hasRiskyAnswers } from '../utils/parqLogic';
+import { PARQ_QUESTIONS, hasYesOnQ1Through6, hasUnsureAnswers, hasRiskyAnswers } from '../utils/parqLogic';
 import { isParqValid } from '../utils/validation';
+import { getStepInfo } from '../utils/flowLogic';
 import type { ParqAnswer, ParqAnswers } from '../context/onboardingTypes';
 import ProgressBar from '../components/ProgressBar';
 import SelectInput from '../components/SelectInput';
@@ -18,6 +19,8 @@ export default function ParqScreen() {
   const navigate = useNavigate();
   const { state, dispatch } = useOnboarding();
 
+  const stepInfo = getStepInfo(state, '/parq');
+
   function handleAnswer(question: keyof ParqAnswers, answer: string) {
     dispatch({
       type: 'SET_PARQ_ANSWER',
@@ -27,16 +30,22 @@ export default function ParqScreen() {
   }
 
   function handleNext() {
-    dispatch({ type: 'SET_STEP', step: 1 });
-    navigate('/profile');
+    dispatch({ type: 'SET_STEP', step: stepInfo.current });
+    if (hasYesOnQ1Through6(state.parqAnswers)) {
+      navigate('/medical-clearance');
+    } else {
+      navigate('/profile');
+    }
   }
 
   const valid = isParqValid(state);
+  const needsMedicalClearance = hasYesOnQ1Through6(state.parqAnswers);
+  const hasUnsure = hasUnsureAnswers(state.parqAnswers);
   const risky = hasRiskyAnswers(state.parqAnswers);
 
   return (
     <div className="screen">
-      <ProgressBar current={1} total={5} />
+      <ProgressBar current={stepInfo.current} total={stepInfo.total} />
       <h2>Health Screening</h2>
       <p className="parq__intro">
         These 7 questions help us understand your health background. Answer
@@ -61,7 +70,15 @@ export default function ParqScreen() {
         </div>
       ))}
 
-      {risky && (
+      {needsMedicalClearance && (
+        <div className="alert alert--danger" role="alert">
+          <strong>Medical clearance required:</strong> Based on your answers to
+          questions 1-6, medical clearance will be required on the next screen
+          before you can proceed.
+        </div>
+      )}
+
+      {!needsMedicalClearance && risky && (
         <div className="alert alert--warning" role="alert">
           <strong>Important:</strong> Based on your answers, we recommend
           consulting with your doctor before beginning a new exercise program.
@@ -69,11 +86,19 @@ export default function ParqScreen() {
         </div>
       )}
 
+      {hasUnsure && !needsMedicalClearance && (
+        <div className="alert alert--warning" role="alert">
+          <strong>Unsure answers detected:</strong> If you are unsure about any
+          health screening questions, we strongly recommend consulting with your
+          doctor before starting an exercise programme.
+        </div>
+      )}
+
       <div className="bottom-actions">
         <Button onClick={handleNext} disabled={!valid}>
           Continue
         </Button>
-        <Button variant="secondary" onClick={() => navigate('/welcome')}>
+        <Button variant="secondary" onClick={() => navigate('/privacy-notice')}>
           Back
         </Button>
       </div>

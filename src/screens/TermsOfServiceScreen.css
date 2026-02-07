@@ -1,0 +1,16 @@
+.tos__intro {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-light);
+}
+
+.tos__sections {
+  margin-bottom: var(--space-lg);
+}
+
+.tos__section-content p {
+  margin-bottom: var(--space-xs);
+}
+
+.tos__section-content p:empty {
+  display: none;
+}

@@ -36,10 +36,27 @@ export function isGoalsValid(state: OnboardingState): boolean {
 
 export function isWaiverValid(state: OnboardingState): boolean {
   if (!state.waiverAccepted) return false;
+  if (!state.consents.termsOfService) return false;
   if (!state.waiverSignature.trim()) return false;
   // Signature must match name (case-insensitive)
   return (
     state.waiverSignature.trim().toLowerCase() ===
     state.name.trim().toLowerCase()
   );
+}
+
+export function isPrivacyNoticeValid(state: OnboardingState): boolean {
+  return (
+    state.consents.privacyNotice &&
+    state.consents.healthDataProcessing &&
+    state.consents.automatedDecisionMaking
+  );
+}
+
+export function isMedicalClearanceValid(state: OnboardingState): boolean {
+  return state.medicalClearanceConfirmed;
+}
+
+export function isAITransparencyValid(state: OnboardingState): boolean {
+  return state.consents.aiTransparencyAcknowledged;
 }

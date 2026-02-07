@@ -1,0 +1,44 @@
+.privacy__intro {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-light);
+}
+
+.privacy__sections {
+  margin-bottom: var(--space-lg);
+}
+
+.privacy__section-content p {
+  margin-bottom: var(--space-xs);
+}
+
+.privacy__section-content p:empty {
+  display: none;
+}
+
+.privacy__jurisdiction {
+  margin-bottom: var(--space-lg);
+}
+
+.privacy__jurisdiction-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  margin-top: var(--space-xs);
+}
+
+.privacy__consents {
+  background: var(--color-bg-alt);
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--space-lg);
+}
+
+.privacy__consents h3 {
+  margin-bottom: var(--space-md);
+}
+
+.privacy__required-note {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  margin-top: var(--space-sm);
+  font-style: italic;
+}

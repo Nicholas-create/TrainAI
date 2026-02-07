@@ -1,5 +1,7 @@
+import { useNavigate } from 'react-router-dom';
 import { useOnboarding } from '../context/OnboardingContext';
 import { clearState } from '../utils/storage';
+import { getStepInfo } from '../utils/flowLogic';
 import ProgressBar from '../components/ProgressBar';
 import Button from '../components/Button';
 import './FirstWinScreen.css';
@@ -21,7 +23,9 @@ const LEVEL_LABELS: Record<string, string> = {
 };
 
 export default function FirstWinScreen() {
+  const navigate = useNavigate();
   const { state } = useOnboarding();
+  const stepInfo = getStepInfo(state, '/first-win');
 
   function handleStartTraining() {
     clearState();
@@ -30,7 +34,7 @@ export default function FirstWinScreen() {
 
   return (
     <div className="screen first-win">
-      <ProgressBar current={5} total={5} />
+      <ProgressBar current={stepInfo.current} total={stepInfo.total} />
 
       <div className="first-win__badge" aria-hidden="true">&#10003;</div>
 
@@ -76,8 +80,51 @@ export default function FirstWinScreen() {
         </div>
       </div>
 
+      <div className="first-win__consents">
+        <p className="first-win__consents-title">Consent Summary</p>
+        <div className="first-win__consent-row">
+          <span>Privacy Notice</span>
+          <span className={state.consents.privacyNotice ? 'first-win__consent--yes' : 'first-win__consent--no'}>
+            {state.consents.privacyNotice ? 'Accepted' : 'Not accepted'}
+          </span>
+        </div>
+        <div className="first-win__consent-row">
+          <span>Health Data Processing</span>
+          <span className={state.consents.healthDataProcessing ? 'first-win__consent--yes' : 'first-win__consent--no'}>
+            {state.consents.healthDataProcessing ? 'Accepted' : 'Not accepted'}
+          </span>
+        </div>
+        <div className="first-win__consent-row">
+          <span>Automated Decision-Making</span>
+          <span className={state.consents.automatedDecisionMaking ? 'first-win__consent--yes' : 'first-win__consent--no'}>
+            {state.consents.automatedDecisionMaking ? 'Accepted' : 'Not accepted'}
+          </span>
+        </div>
+        <div className="first-win__consent-row">
+          <span>Anonymised Data for AI</span>
+          <span className={state.consents.anonymizedDataForAI ? 'first-win__consent--yes' : 'first-win__consent--no'}>
+            {state.consents.anonymizedDataForAI ? 'Opted in' : 'Opted out'}
+          </span>
+        </div>
+        <div className="first-win__consent-row">
+          <span>AI Transparency</span>
+          <span className={state.consents.aiTransparencyAcknowledged ? 'first-win__consent--yes' : 'first-win__consent--no'}>
+            {state.consents.aiTransparencyAcknowledged ? 'Acknowledged' : 'Not acknowledged'}
+          </span>
+        </div>
+        <div className="first-win__consent-row">
+          <span>Terms of Service</span>
+          <span className={state.consents.termsOfService ? 'first-win__consent--yes' : 'first-win__consent--no'}>
+            {state.consents.termsOfService ? 'Accepted' : 'Not accepted'}
+          </span>
+        </div>
+      </div>
+
       <div className="bottom-actions">
         <Button onClick={handleStartTraining}>Start Training</Button>
+        <Button variant="secondary" onClick={() => navigate('/data-rights')}>
+          Manage My Data
+        </Button>
       </div>
     </div>
   );

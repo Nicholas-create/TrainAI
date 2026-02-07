@@ -1,90 +1,93 @@
 import { useNavigate } from 'react-router-dom';
 import { useOnboarding } from '../context/OnboardingContext';
+import { getWaiverSectionsForJurisdiction } from '../legal/waiverContent';
 import { isWaiverValid } from '../utils/validation';
+import { getStepInfo } from '../utils/flowLogic';
+import LegalSection from '../components/LegalSection';
+import LegalText from '../components/LegalText';
 import ProgressBar from '../components/ProgressBar';
 import Checkbox from '../components/Checkbox';
 import TextInput from '../components/TextInput';
 import Button from '../components/Button';
 import './WaiverScreen.css';
 
+const JURISDICTION_LABELS: Record<string, string> = {
+  UK: 'United Kingdom',
+  EU: 'European Union',
+  US: 'United States',
+  OTHER: 'International',
+};
+
 export default function WaiverScreen() {
   const navigate = useNavigate();
   const { state, dispatch } = useOnboarding();
 
-  function handleNext() {
-    dispatch({ type: 'SET_STEP', step: 4 });
-    dispatch({ type: 'COMPLETE_ONBOARDING' });
-    navigate('/first-win');
-  }
-
+  const stepInfo = getStepInfo(state, '/waiver');
+  const waiverSections = getWaiverSectionsForJurisdiction(state.jurisdiction);
   const valid = isWaiverValid(state);
 
   const signaturesMatch =
     state.waiverSignature.trim().toLowerCase() ===
     state.name.trim().toLowerCase();
 
+  function handleNext() {
+    dispatch({ type: 'SET_STEP', step: stepInfo.current });
+    dispatch({ type: 'COMPLETE_ONBOARDING' });
+    navigate('/first-win');
+  }
+
   return (
     <div className="screen">
-      <ProgressBar current={4} total={5} />
-      <h2>Waiver & Consent</h2>
+      <ProgressBar current={stepInfo.current} total={stepInfo.total} />
+      <h2>Waiver & Release</h2>
 
-      <div className="waiver__text" tabIndex={0} role="document" aria-label="Waiver text">
-        <h3>Assumption of Risk & Waiver of Liability</h3>
-        <p>
-          By signing below, I acknowledge and agree to the following terms in
-          connection with my use of the TrainAI application and its AI-generated
-          fitness recommendations:
-        </p>
-
-        <h3>1. Voluntary Participation</h3>
-        <p>
-          I voluntarily choose to participate in the exercise and fitness
-          activities recommended by TrainAI. I understand that physical activity
-          involves inherent risks, including but not limited to muscle strain,
-          joint injury, cardiovascular events, and aggravation of pre-existing
-          conditions.
-        </p>
-
-        <h3>2. AI-Generated Content</h3>
-        <p>
-          I understand that TrainAI uses artificial intelligence to generate
-          personalized training plans. While the AI considers my input (health
-          history, injuries, goals), it is not a licensed medical professional
-          and its recommendations should not be considered medical advice.
-        </p>
-
-        <h3>3. Medical Clearance</h3>
-        <p>
-          I confirm that I have consulted with (or will consult with) a qualified
-          healthcare provider before beginning any new exercise program,
-          especially if I have answered "Yes" to any PAR-Q health screening
-          questions.
-        </p>
-
-        <h3>4. Limitation of Liability</h3>
-        <p>
-          I release TrainAI, its creators, and affiliates from any and all
-          liability for injuries, damages, or adverse health outcomes that may
-          result from following the AI-generated training recommendations.
-        </p>
-
-        <h3>5. Data Usage</h3>
-        <p>
-          I consent to the collection and storage of my health and fitness data
-          as entered during the onboarding process. This data is stored locally
-          on my device and is used solely to personalize my training experience.
-        </p>
+      <div className="waiver__jurisdiction-badge">
+        <span className="badge badge--primary">
+          {JURISDICTION_LABELS[state.jurisdiction] || state.jurisdiction}
+        </span>
       </div>
 
-      <div className="waiver__checkbox">
+      <p className="waiver__intro">
+        Please read the following waiver carefully. By signing below, you
+        acknowledge and agree to these terms.
+      </p>
+
+      <div className="waiver__sections">
+        {waiverSections.map((section) => (
+          <LegalSection key={section.id} title={section.title} id={section.id}>
+            <div className="waiver__section-content">
+              <LegalText content={section.content} />
+            </div>
+          </LegalSection>
+        ))}
+      </div>
+
+      <div className="waiver__consents">
         <Checkbox
-          label="I have read, understand, and agree to the above waiver and consent terms."
+          label="I have read, understand, and agree to the Waiver & Release. *"
           checked={state.waiverAccepted}
           onChange={(checked) =>
             dispatch({ type: 'SET_WAIVER_ACCEPTED', accepted: checked })
           }
           id="waiver-accept"
         />
+
+        <Checkbox
+          label="I agree to the Terms of Service. *"
+          checked={state.consents.termsOfService}
+          onChange={(checked) =>
+            dispatch({ type: 'SET_CONSENT', field: 'termsOfService', value: checked })
+          }
+          id="waiver-tos"
+        />
+
+        <button
+          type="button"
+          className="waiver__tos-link"
+          onClick={() => navigate('/terms-of-service')}
+        >
+          View full Terms of Service
+        </button>
       </div>
 
       <p className="waiver__signature-hint">
@@ -120,7 +123,7 @@ export default function WaiverScreen() {
         <Button onClick={handleNext} disabled={!valid}>
           Accept & Continue
         </Button>
-        <Button variant="secondary" onClick={() => navigate('/goals')}>
+        <Button variant="secondary" onClick={() => navigate('/ai-transparency')}>
           Back
         </Button>
       </div>

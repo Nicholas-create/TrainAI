@@ -70,6 +70,43 @@
   word-break: break-word;
 }
 
+.first-win__consents {
+  background: var(--color-bg-alt);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  text-align: left;
+}
+
+.first-win__consents-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.first-win__consent-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.first-win__consent-row:last-child {
+  border-bottom: none;
+}
+
+.first-win__consent--yes {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.first-win__consent--no {
+  color: var(--color-text-light);
+}
+
 @keyframes badgePop {
   0% { transform: scale(0); opacity: 0; }
   60% { transform: scale(1.15); }

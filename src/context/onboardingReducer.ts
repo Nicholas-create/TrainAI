@@ -25,7 +25,6 @@ export function onboardingReducer(
       return {
         ...state,
         unitSystem: action.unitSystem,
-        // Clear the other unit's fields when switching
         heightCm: action.unitSystem === 'metric' ? state.heightCm : '',
         heightFeet: action.unitSystem === 'imperial' ? state.heightFeet : '',
         heightInches: action.unitSystem === 'imperial' ? state.heightInches : '',
@@ -66,10 +65,52 @@ export function onboardingReducer(
       return { ...state, currentStep: action.step };
 
     case 'COMPLETE_ONBOARDING':
-      return { ...state, completed: true };
+      return {
+        ...state,
+        completed: true,
+        completedAt: new Date().toISOString(),
+      };
 
     case 'RESET':
       return initialState;
+
+    case 'SET_MEDICAL_CLEARANCE':
+      return {
+        ...state,
+        medicalClearanceConfirmed: action.confirmed,
+        medicalClearanceDate: action.confirmed ? new Date().toISOString() : null,
+      };
+
+    case 'SET_CONSENT':
+      return {
+        ...state,
+        consents: {
+          ...state.consents,
+          [action.field]: action.value,
+        },
+      };
+
+    case 'SET_JURISDICTION':
+      return {
+        ...state,
+        jurisdiction: action.jurisdiction,
+        jurisdictionDetectedAt: new Date().toISOString(),
+      };
+
+    case 'SET_AI_METADATA':
+      return {
+        ...state,
+        aiMetadata: action.metadata,
+      };
+
+    case 'SET_ONBOARDING_VERSION':
+      return {
+        ...state,
+        onboardingVersion: action.version,
+      };
+
+    case 'HYDRATE':
+      return action.state;
 
     default:
       return state;

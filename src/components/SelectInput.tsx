@@ -30,7 +30,7 @@ export default function SelectInput({
     <div className="select-input form-group">
       <label htmlFor={selectId}>
         {label}
-        {required && <span aria-hidden="true"> *</span>}
+        {required && label && <span aria-hidden="true"> *</span>}
       </label>
       <select
         id={selectId}

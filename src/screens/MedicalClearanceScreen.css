@@ -1,0 +1,33 @@
+.medical__intro {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text);
+}
+
+.medical__triggered {
+  background: var(--color-bg-alt);
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--space-lg);
+}
+
+.medical__triggered-title {
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+}
+
+.medical__triggered-list {
+  margin-left: var(--space-lg);
+}
+
+.medical__triggered-list li {
+  margin-bottom: var(--space-sm);
+  line-height: 1.5;
+}
+
+.medical__checkbox {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--color-warning-light);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--border-radius);
+}

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useOnboarding } from '../context/OnboardingContext';
 import { isProfileValid } from '../utils/validation';
+import { getStepInfo, getPrevPath } from '../utils/flowLogic';
 import type { UnitSystem } from '../context/onboardingTypes';
 import ProgressBar from '../components/ProgressBar';
 import TextInput from '../components/TextInput';
@@ -19,8 +20,11 @@ export default function ProfileScreen() {
     dispatch({ type: 'SET_UNIT_SYSTEM', unitSystem });
   }
 
+  const stepInfo = getStepInfo(state, '/profile');
+  const prevPath = getPrevPath(state, '/profile');
+
   function handleNext() {
-    dispatch({ type: 'SET_STEP', step: 2 });
+    dispatch({ type: 'SET_STEP', step: stepInfo.current });
     navigate('/goals');
   }
 
@@ -28,7 +32,7 @@ export default function ProfileScreen() {
 
   return (
     <div className="screen">
-      <ProgressBar current={2} total={5} />
+      <ProgressBar current={stepInfo.current} total={stepInfo.total} />
       <h2>Your Profile</h2>
 
       <TextInput
@@ -146,7 +150,7 @@ export default function ProfileScreen() {
         <Button onClick={handleNext} disabled={!valid}>
           Continue
         </Button>
-        <Button variant="secondary" onClick={() => navigate('/parq')}>
+        <Button variant="secondary" onClick={() => navigate(prevPath || '/parq')}>
           Back
         </Button>
       </div>
